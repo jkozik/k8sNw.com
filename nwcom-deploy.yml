@@ -27,7 +27,7 @@ spec:
                 app: nwcom
             topologyKey: kubernetes.io/hostname      
       containers:
-      - image: jkozik/nw.com:v1.14
+      - image: jkozik/nw.com:v1.15
         name: nwcom
         imagePullPolicy: IfNotPresent
         resources:
@@ -41,6 +41,10 @@ spec:
         - containerPort: 80
           name: nwcom
         volumeMounts:
+        - name: php-cve-2026-109619
+          mountPath: /usr/local/etc/php/conf.d/zz-cve-2026-109619.ini
+          subPath: zz-cve-2026-109619.ini
+          readOnly: true
         - name: nwcom-persistent-storage
           mountPath: "/var/www/html/mount" 
         readinessProbe:
@@ -50,6 +54,9 @@ spec:
           initialDelaySeconds: 20
           timeoutSeconds: 30
       volumes:
+      - name: php-cve-2026-109619
+        configMap:
+          name: php-cve-2026-109619
       - name: nwcom-persistent-storage
         persistentVolumeClaim:
           claimName: nwcom-persistent-storage
