@@ -30,13 +30,15 @@ spec:
       - image: jkozik/nw.com:v1.15
         name: nwcom
         imagePullPolicy: IfNotPresent
+        # PHP OPcache alone reserves ~128Mi of shared memory; at 200M the kernel
+        # OOM-killed apache workers dozens of times. Sized like nwrtlsdr (2026-12-02).
         resources:
           requests:
             ephemeral-storage: 250M
-            memory: 100M
+            memory: 256Mi
           limits:
             ephemeral-storage: 500M
-            memory: 200M
+            memory: 384Mi
         ports:
         - containerPort: 80
           name: nwcom
