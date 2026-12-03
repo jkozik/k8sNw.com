@@ -1,4 +1,15 @@
 # k8sNw.com
+
+> **⚠️ DEPRECATED — retired 2026-12-03.** napervilleweather.com and www.napervilleweather.com are
+> now served by **[k8sNwRtlSdr.com](https://github.com/jkozik/k8sNwRtlSdr.com)** (deployment
+> `nwrtlsdr`, WeeWX RTL-SDR data). The `nwcom` deployment, service and `nwcom-route` HTTPRoute were
+> deleted. The Cumulus station that fed this site is being shut down.
+>
+> **Kept:** PV/PVC `nwcom-persistent-storage` (`Retain`; the NFS data is untouched) and the shared
+> ConfigMap `php-cve-2026-109619`, which nwrtlsdr uses. **Don't run `kubectl delete -f .` here**:
+> it would delete that ConfigMap, and nwrtlsdr would then fail to start on its next restart.
+> The rest of this README and the manifests are kept for reference.
+
 Setup napervilleweather.com in a kubernetes cluster as deployment named nwcom; expose as service nwcom; connect to the internet as napervilleweather.com through an ingress called nwcom-ingress. Get realtime weather data from an NFS mount on my local host through the PV/PVC named nwcom-persistent-storage.
 
 Source image [InstallNW.com](https://github.com/jkozik/InstallNW.com)
